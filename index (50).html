@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anagramma del Giorno – Universo Sportivo</title>
+<meta name="description" content="Anagramma del Giorno: 5 cognomi di calciatori con le lettere mescolate. Rimettili in ordine il più in fretta possibile e condividi il tuo tempo. Nuova sfida ogni giorno.">
+<meta property="og:title" content="Anagramma del Giorno – Universo Sportivo">
+<meta property="og:description" content="5 calciatori, lettere mescolate, un cronometro. Quanto sei veloce?">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Anagramma del Giorno","description":"Gioco giornaliero: riordina le lettere di 5 cognomi di calciatori nel minor tempo possibile.","genre":["Puzzle","Sport","Quiz"],"gamePlatform":"Web browser","applicationCategory":"Game","inLanguage":["it","en"],"publisher":{"@type":"Organization","name":"Universo Sportivo","url":"https://universosportivo.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<style>
+:root{--bg:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#e0eaff;--ok:#16a34a;--hint:#d97706;--bad:#dc2626;--tile:#ffffff;--tile-line:#cbd5e1;--slot:#eef2f7;--shadow:0 2px 0 #cbd5e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#131a2e;--text:#e8ecf5;--muted:#93a0b8;--line:#243049;--accent:#3b82f6;--accent-soft:#1c2b4f;--tile:#1c2542;--tile-line:#34425f;--slot:#0e1528;--shadow:0 2px 0 #0a0f1e}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#131a2e;--text:#e8ecf5;--muted:#93a0b8;--line:#243049;--accent:#3b82f6;--accent-soft:#1c2b4f;--tile:#1c2542;--tile-line:#34425f;--slot:#0e1528;--shadow:0 2px 0 #0a0f1e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:26px;margin:0;font-weight:900;letter-spacing:-.5px}
+h1 .dot{color:var(--accent)}
+.tools{display:flex;gap:6px}
+.ico{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;height:34px;min-width:34px;padding:0 9px;font-weight:700;font-size:13px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.45}
+.rules{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;line-height:1.4;font-size:15px}
+.rules b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;background:var(--accent);color:#fff}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:10px}
+.pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 9px;border-radius:999px;margin-bottom:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prog{font-weight:800;color:var(--muted)}
+.clock{font-variant-numeric:tabular-nums;font-weight:900;font-size:22px}
+.clue{text-align:center;color:var(--muted);font-weight:600;margin-bottom:16px;font-size:15px}
+.slots{display:flex;justify-content:center;gap:var(--g);margin-bottom:22px}
+.slot{width:var(--s);height:calc(var(--s)*1.18);border-radius:9px;border:2px dashed var(--tile-line);background:var(--slot);color:var(--text);display:grid;place-items:center;font-weight:900;font-size:calc(var(--s)*.52);padding:0;cursor:pointer;font-family:inherit}
+.slot.f{border-style:solid;background:var(--tile);box-shadow:var(--shadow)}
+.slot.lock{border-color:var(--hint);color:var(--hint);cursor:default}
+.win .slot{background:var(--ok);border-color:var(--ok);color:#fff}
+.lost .slot{background:var(--bad);border-color:var(--bad);color:#fff}
+.shake{animation:shake .4s}
+.shake .slot.f:not(.lock){border-color:var(--bad);color:var(--bad)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 20px;max-width:calc(var(--per)*(var(--t) + 8px))}
+.tile{width:var(--t);height:var(--t);border-radius:11px;border:1px solid var(--tile-line);background:var(--tile);color:var(--text);font-weight:900;font-size:calc(var(--t)*.48);box-shadow:var(--shadow);cursor:pointer;padding:0;font-family:inherit;transition:transform .08s}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.tile.used{opacity:.18;box-shadow:none;cursor:default}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.act{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:11px;padding:11px 4px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.act.h{color:var(--hint);border-color:var(--hint)}
+.act.k{color:var(--bad);border-color:var(--bad)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots .cur{background:var(--accent)}
+.dots .ok{background:var(--ok)}.dots .hint{background:var(--hint)}.dots .skip{background:var(--bad)}
+.big{font-size:46px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:4px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.emo{font-size:28px;text-align:center;letter-spacing:4px;margin:6px 0 14px}
+.list{display:grid;gap:6px;margin:0 0 16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-weight:700}
+.row small{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 16px}
+.stat{text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 2px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.legend{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.cd{text-align:center;color:var(--muted);margin:12px 0 0;font-size:14px}
+.cd b{color:var(--text);font-variant-numeric:tabular-nums}
+.all{display:block;text-align:center;margin:18px 0 4px;padding:13px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:800;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+// [cognome, ruolo, bandiera, squadra simbolo]
+var NAMES=[
+["TOTTI","A","🇮🇹","Roma"],["BAGGIO","A","🇮🇹","Fiorentina"],["MALDINI","D","🇮🇹","Milan"],["BARESI","D","🇮🇹","Milan"],["NESTA","D","🇮🇹","Lazio"],["CANNAVARO","D","🇮🇹","Parma"],["BUFFON","P","🇮🇹","Juventus"],["ZOFF","P","🇮🇹","Juventus"],["PIRLO","C","🇮🇹","Milan"],["GATTUSO","C","🇮🇹","Milan"],["VIERI","A","🇮🇹","Inter"],["INZAGHI","A","🇮🇹","Milan"],["GILARDINO","A","🇮🇹","Fiorentina"],["TONI","A","🇮🇹","Fiorentina"],["CASSANO","A","🇮🇹","Sampdoria"],["ROSSI","A","🇮🇹","Juventus"],["RIVA","A","🇮🇹","Cagliari"],["MAZZOLA","A","🇮🇹","Inter"],["FACCHETTI","D","🇮🇹","Inter"],["SCIREA","D","🇮🇹","Juventus"],["ZAMBROTTA","D","🇮🇹","Juventus"],["MATERAZZI","D","🇮🇹","Inter"],["CHIELLINI","D","🇮🇹","Juventus"],["BONUCCI","D","🇮🇹","Juventus"],["BARZAGLI","D","🇮🇹","Juventus"],["VERRATTI","C","🇮🇹","PSG"],["INSIGNE","A","🇮🇹","Napoli"],["IMMOBILE","A","🇮🇹","Lazio"],["DONNARUMMA","P","🇮🇹","Milan"],["BARELLA","C","🇮🇹","Inter"],["DIMARCO","D","🇮🇹","Inter"],["BASTONI","D","🇮🇹","Inter"],["CHIESA","A","🇮🇹","Fiorentina"],["TONALI","C","🇮🇹","Milan"],["RETEGUI","A","🇮🇹","Atalanta"],["SCAMACCA","A","🇮🇹","Atalanta"],["LOCATELLI","C","🇮🇹","Juventus"],["SIGNORI","A","🇮🇹","Lazio"],["MANCINI","A","🇮🇹","Sampdoria"],["VIALLI","A","🇮🇹","Sampdoria"],["ZOLA","A","🇮🇹","Chelsea"],["DONADONI","C","🇮🇹","Milan"],["ALBERTINI","C","🇮🇹","Milan"],["MARCHISIO","C","🇮🇹","Juventus"],["BELOTTI","A","🇮🇹","Torino"],["FLORENZI","D","🇮🇹","Roma"],
+["MARADONA","A","🇦🇷","Napoli"],["PLATINI","C","🇫🇷","Juventus"],["ZIDANE","C","🇫🇷","Juventus"],["GULLIT","C","🇳🇱","Milan"],["RIJKAARD","C","🇳🇱","Milan"],["SHEVCHENKO","A","🇺🇦","Milan"],["KAKA","C","🇧🇷","Milan"],["RONALDINHO","C","🇧🇷","Barcellona"],["RONALDO","A","🇧🇷","Inter"],["ADRIANO","A","🇧🇷","Inter"],["ZANETTI","D","🇦🇷","Inter"],["CAMBIASSO","C","🇦🇷","Inter"],["MILITO","A","🇦🇷","Inter"],["ETOO","A","🇨🇲","Inter"],["SNEIJDER","C","🇳🇱","Inter"],["IBRAHIMOVIC","A","🇸🇪","Milan"],["BATISTUTA","A","🇦🇷","Fiorentina"],["CRESPO","A","🇦🇷","Parma"],["VERON","C","🇦🇷","Lazio"],["NEDVED","C","🇨🇿","Juventus"],["TREZEGUET","A","🇫🇷","Juventus"],["HIGUAIN","A","🇦🇷","Napoli"],["DYBALA","A","🇦🇷","Juventus"],["CAVANI","A","🇺🇾","Napoli"],["HAMSIK","C","🇸🇰","Napoli"],["LAVEZZI","A","🇦🇷","Napoli"],["MERTENS","A","🇧🇪","Napoli"],["KOULIBALY","D","🇸🇳","Napoli"],["OSIMHEN","A","🇳🇬","Napoli"],["KVARATSKHELIA","A","🇬🇪","Napoli"],["LUKAKU","A","🇧🇪","Inter"],["LEAO","A","🇵🇹","Milan"],["POGBA","C","🇫🇷","Juventus"],["VLAHOVIC","A","🇷🇸","Juventus"],["LOOKMAN","A","🇳🇬","Atalanta"],["KLOSE","A","🇩🇪","Lazio"],["NAINGGOLAN","C","🇧🇪","Roma"],["DZEKO","A","🇧🇦","Roma"],["CAFU","D","🇧🇷","Roma"],["ALDAIR","D","🇧🇷","Roma"],["SEEDORF","C","🇳🇱","Milan"],["THURAM","A","🇫🇷","Inter"],["MKHITARYAN","C","🇦🇲","Inter"],["CALHANOGLU","C","🇹🇷","Inter"],["MCTOMINAY","C","🏴󠁧󠁢󠁳󠁣󠁴󠁿","Napoli"],["ZICO","C","🇧🇷","Udinese"],["FALCAO","C","🇧🇷","Roma"],["SOCRATES","C","🇧🇷","Fiorentina"],["TEVEZ","A","🇦🇷","Juventus"],["KLINSMANN","A","🇩🇪","Inter"],["MATTHAUS","C","🇩🇪","Inter"],["BREHME","D","🇩🇪","Inter"],["VOLLER","A","🇩🇪","Roma"],["DESCHAMPS","C","🇫🇷","Juventus"],
+["MESSI","A","🇦🇷","Barcellona"],["MBAPPE","A","🇫🇷","PSG"],["HAALAND","A","🇳🇴","Manchester City"],["NEYMAR","A","🇧🇷","Barcellona"],["BENZEMA","A","🇫🇷","Real Madrid"],["MODRIC","C","🇭🇷","Real Madrid"],["KROOS","C","🇩🇪","Real Madrid"],["CASILLAS","P","🇪🇸","Real Madrid"],["RAMOS","D","🇪🇸","Real Madrid"],["INIESTA","C","🇪🇸","Barcellona"],["PUYOL","D","🇪🇸","Barcellona"],["PIQUE","D","🇪🇸","Barcellona"],["BUSQUETS","C","🇪🇸","Barcellona"],["LEWANDOWSKI","A","🇵🇱","Bayern Monaco"],["MULLER","C","🇩🇪","Bayern Monaco"],["NEUER","P","🇩🇪","Bayern Monaco"],["KANE","A","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Tottenham"],["ROONEY","A","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Manchester United"],["BECKHAM","C","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Manchester United"],["GERRARD","C","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Liverpool"],["LAMPARD","C","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Chelsea"],["DROGBA","A","🇨🇮","Chelsea"],["HENRY","A","🇫🇷","Arsenal"],["BERGKAMP","A","🇳🇱","Arsenal"],["CRUYFF","A","🇳🇱","Ajax"],["PELE","A","🇧🇷","Santos"],["BECKENBAUER","D","🇩🇪","Bayern Monaco"],["EUSEBIO","A","🇵🇹","Benfica"],["PUSKAS","A","🇭🇺","Real Madrid"],["YASHIN","P","URSS","Dinamo Mosca"],["BELLINGHAM","C","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Real Madrid"],["VINICIUS","A","🇧🇷","Real Madrid"],["YAMAL","A","🇪🇸","Barcellona"],["SAKA","A","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Arsenal"],["FODEN","C","🏴󠁧󠁢󠁥󠁮󠁧󠁿","Manchester City"],["GRIEZMANN","A","🇫🇷","Atletico Madrid"],["SUAREZ","A","🇺🇾","Barcellona"],["FORLAN","A","🇺🇾","Atletico Madrid"],["RIQUELME","C","🇦🇷","Boca Juniors"],["AGUERO","A","🇦🇷","Manchester City"],["CANTONA","A","🇫🇷","Manchester United"],["SCHMEICHEL","P","🇩🇰","Manchester United"],["OBLAK","P","🇸🇮","Atletico Madrid"],["COURTOIS","P","🇧🇪","Real Madrid"],["SALAH","A","🇪🇬","Liverpool"],["KANTE","C","🇫🇷","Chelsea"],["VIEIRA","C","🇫🇷","Arsenal"],["MAKELELE","C","🇫🇷","Real Madrid"],["RIBERY","A","🇫🇷","Bayern Monaco"],["ROBBEN","A","🇳🇱","Bayern Monaco"],["SCHWEINSTEIGER","C","🇩🇪","Bayern Monaco"],["RUMMENIGGE","A","🇩🇪","Bayern Monaco"],["STOICHKOV","A","🇧🇬","Barcellona"],["HAGI","C","🇷🇴","Galatasaray"],["LARSSON","A","🇸🇪","Celtic"],["FIGO","C","🇵🇹","Real Madrid"],["DECO","C","🇵🇹","Porto"],["GARRINCHA","A","🇧🇷","Botafogo"],["ROMARIO","A","🇧🇷","Barcellona"],["RIVALDO","C","🇧🇷","Barcellona"]
+];
+var ROLE={it:{P:"Portiere",D:"Difensore",C:"Centrocampista",A:"Attaccante"},en:{P:"Goalkeeper",D:"Defender",C:"Midfielder",A:"Forward"}};
+var CLUB_EN={"Barcellona":"Barcelona","Dinamo Mosca":"Dynamo Moscow","Bayern Monaco":"Bayern Munich","URSS":"USSR"};
+var GAMES_URL="https://universosportivo.com/giochi";
+var T={
+it:{title:"Anagramma",sub:"5 calciatori con le lettere mescolate. Rimettile in ordine il più in fretta possibile: vince il cronometro.",r1:"Tocca le lettere (o usa la tastiera) per comporre il cognome.",r2:"Bloccato? L'indizio svela la lettera successiva: +10 secondi.",r3:"Salta il calciatore: +30 secondi.",r4:"I cognomi sono sempre più lunghi. Nuova sfida ogni giorno a mezzanotte.",daily:"Gioca la sfida di oggi",practice:"Allenamento",puzzle:"Sfida n.",clear:"Cancella",hint:"Indizio +10s",skip:"Salta +30s",time:"Il tuo tempo",share:"Condividi il risultato",copied:"Copiato negli appunti!",next:"Nuova sfida tra",played:"Giocate",streak:"Serie",max:"Serie max",best:"Record",again:"Un'altra partita",menu:"Menu",done:"Hai già giocato la sfida di oggi",see:"Vedi il tuo risultato",all:"Tutti i giochi di Universo Sportivo",legend:"🟩 da solo · 🟨 con indizio · 🟥 saltato",shareTitle:"Anagramma del Giorno",pen:"di penalità",prac:"Allenamento"},
+en:{title:"Anagram",sub:"5 footballers with scrambled letters. Put them back in order as fast as you can: the clock is your opponent.",r1:"Tap the letters (or use your keyboard) to spell the surname.",r2:"Stuck? A hint reveals the next letter: +10 seconds.",r3:"Skip the player: +30 seconds.",r4:"Surnames get longer each round. New challenge every day at midnight (Italian time).",daily:"Play today's challenge",practice:"Practice",puzzle:"Challenge #",clear:"Clear",hint:"Hint +10s",skip:"Skip +30s",time:"Your time",share:"Share result",copied:"Copied to clipboard!",next:"Next challenge in",played:"Played",streak:"Streak",max:"Best streak",best:"Record",again:"Play again",menu:"Menu",done:"You've already played today's challenge",see:"See your result",all:"All Universo Sportivo games",legend:"🟩 solo · 🟨 with hint · 🟥 skipped",shareTitle:"Daily Football Anagram",pen:"penalty",prac:"Practice"}
+};
+var store={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var params=new URLSearchParams(location.search);
+var lang=params.get("lang")==="en"?"en":(store.get("anag_lang")||"it");
+var savedTheme=store.get("anag_theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+function t(k){return T[lang][k]}
+function club(c){return lang==="en"&&CLUB_EN[c]?CLUB_EN[c]:c}
+function pad(n){return n<10?"0"+n:""+n}
+function fmt(ms){ms=Math.max(0,ms);var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,d=Math.floor(ms/100)%10;return m+":"+pad(s)+"."+d}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function romeParts(){var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});return o}
+function today(){var o=romeParts();var utc=Date.UTC(+o.year,+o.month-1,+o.day);var day=Math.round((utc-Date.UTC(2026,9,31))/864e5);var y=new Date(utc-864e5).toISOString().slice(0,10);return{str:o.year+"-"+o.month+"-"+o.day,day:Math.max(0,day),n:Math.max(0,day)+1,yest:y}}
+function msToMidnight(){var o=romeParts();return(86400-(+o.hour*3600+ +o.minute*60+ +o.second))*1000}
+var TIERS=[[4,5],[6,6],[7,7],[8,9],[10,30]].map(function(b){return NAMES.filter(function(n){return n[0].length>=b[0]&&n[0].length<=b[1]}).sort(function(x,y){return x[0]<y[0]?-1:1})});
+function dailyPicks(day){return TIERS.map(function(list,i){var L=list.length,cyc=Math.floor(day/L);var perm=shuffle(list,mulberry32(1000003*(i+1)+cyc*7919+12345));return perm[day%L]})}
+function scramble(w,r){var a=w.split("");for(var k=0;k<40;k++){a=shuffle(a,r);if(a.join("")!==w)break}return a}
+
+var app=document.getElementById("app");
+var screen="home",G=null,R=null,ticker=null,cdTimer=null,flash="";
+
+function makeGame(mode){
+  var td=today(),r=mode==="daily"?mulberry32(td.day*977+31):Math.random;
+  var picks=mode==="daily"?dailyPicks(td.day):TIERS.map(function(l){return l[Math.floor(Math.random()*l.length)]});
+  G={mode:mode,n:td.n,date:td.str,words:picks.map(function(p){return{name:p[0],role:p[1],flag:p[2],club:p[3],scr:scramble(p[0],r)}}),idx:0,pen:0,start:Date.now(),results:[],busy:false};
+  setWord(0);screen="play";flash="";startTicker();render();
+}
+function setWord(i){G.idx=i;var w=G.words[i];G.slots=w.name.split("").map(function(){return null});G.locked=0;G.hinted=false;G.wordStart=Date.now();G.busy=false}
+function cur(){return G.words[G.idx]}
+function used(j){return G.slots.indexOf(j)>=0}
+function placeTile(j){if(G.busy||used(j))return;var k=G.slots.indexOf(null);if(k<0)return;G.slots[k]=j;render();if(G.slots.indexOf(null)<0)check()}
+function removeSlot(k){if(G.busy||k<G.locked||G.slots[k]===null)return;G.slots[k]=null;render()}
+function clearSlots(){if(G.busy)return;for(var k=G.locked;k<G.slots.length;k++)G.slots[k]=null;render()}
+function built(){var w=cur();return G.slots.map(function(j){return w.scr[j]}).join("")}
+function check(){
+  var b=built(),w=cur();
+  var ok=b===w.name||NAMES.some(function(n){return n[0]===b});
+  G.busy=true;
+  if(ok){flash="win";render();setTimeout(function(){finishWord(G.hinted?"hint":"ok")},550)}
+  else{flash="shake";render();setTimeout(function(){flash="";G.busy=false;for(var k=G.locked;k<G.slots.length;k++)G.slots[k]=null;render()},450)}
+}
+function hint(){
+  if(G.busy)return;var w=cur();if(G.locked>=w.name.length-1)return;
+  G.locked++;G.pen+=10000;G.hinted=true;
+  G.slots=G.slots.map(function(){return null});
+  for(var k=0;k<G.locked;k++){for(var j=0;j<w.scr.length;j++){if(w.scr[j]===w.name[k]&&!used(j)){G.slots[k]=j;break}}}
+  render();updClock(true);
+}
+function skip(){
+  if(G.busy)return;G.busy=true;G.pen+=30000;flash="lost";
+  var w=cur(),rem=w.scr.map(function(_,j){return j});
+  G.slots=w.name.split("").map(function(ch){for(var x=0;x<rem.length;x++){if(w.scr[rem[x]]===ch){return rem.splice(x,1)[0]}}return null});
+  render();updClock(true);setTimeout(function(){finishWord("skip")},1200);
+}
+function finishWord(status){
+  G.results.push({name:cur().name,status:status,time:Date.now()-G.wordStart});flash="";
+  if(G.idx<G.words.length-1){setWord(G.idx+1);render()}else end();
+}
+function end(){
+  stopTicker();
+  var total=Date.now()-G.start+G.pen;
+  R={mode:G.mode,n:G.n,total:total,pen:G.pen,results:G.results};
+  if(G.mode==="daily"){
+    var td=today();store.set("anag_day_"+G.date,R);
+    var st=store.get("anag_stats")||{played:0,streak:0,max:0,best:null,last:null};
+    if(st.last!==G.date){st.played++;st.streak=st.last===td.yest?st.streak+1:1;st.max=Math.max(st.max,st.streak);st.best=st.best==null?total:Math.min(st.best,total);st.last=G.date;store.set("anag_stats",st)}
+  }
+  screen="end";render();
+}
+function startTicker(){stopTicker();ticker=setInterval(updClock,100)}
+function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
+function updClock(bump){var el=document.getElementById("clock");if(el&&G){el.textContent=fmt(Date.now()-G.start+G.pen);if(bump===true){el.style.color="var(--bad)";setTimeout(function(){el.style.color=""},500)}}}
+function stats(){var st=store.get("anag_stats")||{played:0,streak:0,max:0,best:null,last:null};var td=today();var s=(st.last===td.str||st.last===td.yest)?st.streak:0;return{played:st.played,streak:s,max:st.max,best:st.best}}
+function emojis(res){return res.map(function(r){return r.status==="ok"?"🟩":r.status==="hint"?"🟨":"🟥"}).join("")}
+function header(){return '<header><h1>'+t("title")+'<span class="dot">.</span></h1><div class="tools"><button class="ico" data-act="lang">'+(lang==="it"?"EN":"IT")+'</button><button class="ico" data-act="theme" aria-label="Tema">🌓</button></div></header>'}
+function footer(){return '<a class="all" href="'+GAMES_URL+'" target="_top">'+t("all")+' →</a>'}
+function statsHtml(){var s=stats();return '<div class="stats"><div class="stat"><b>'+s.played+'</b><span>'+t("played")+'</span></div><div class="stat"><b>'+s.streak+'🔥</b><span>'+t("streak")+'</span></div><div class="stat"><b>'+s.max+'</b><span>'+t("max")+'</span></div><div class="stat"><b>'+(s.best==null?"–":fmt(s.best))+'</b><span>'+t("best")+'</span></div></div>'}
+function cdHtml(){return '<p class="cd">'+t("next")+' <b id="cd">'+fmtCd(msToMidnight())+'</b></p>'}
+function fmtCd(ms){var s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60)}
+function sizes(len){
+  var avail=Math.min(window.innerWidth,520)-32-38;
+  var g=len>10?4:6;var s=Math.max(18,Math.min(46,Math.floor((avail-(len-1)*g)/len)));
+  var per=len>8?Math.ceil(len/2):len;var tt=Math.max(30,Math.min(52,Math.floor((avail-(per-1)*8)/per)));
+  return{g:g,s:s,per:per,t:tt};
+}
+function render(){
+  var h=header();
+  if(screen==="home"){
+    var td=today(),doneR=store.get("anag_day_"+td.str);
+    h+='<div class="card"><span class="pill">'+t("puzzle")+td.n+'</span><p class="sub">'+t("sub")+'</p><ul class="rules"><li><b>1</b><span>'+t("r1")+'</span></li><li><b>2</b><span>'+t("r2")+'</span></li><li><b>3</b><span>'+t("r3")+'</span></li><li><b>4</b><span>'+t("r4")+'</span></li></ul>';
+    if(doneR){h+='<p class="center muted" style="margin:0 0 6px">'+t("done")+'</p><div class="big" style="font-size:34px">'+fmt(doneR.total)+'</div><div class="emo">'+emojis(doneR.results)+'</div><button class="btn" data-act="result">'+t("see")+'</button>'}
+    else h+='<button class="btn" data-act="daily">'+t("daily")+'</button>';
+    h+='<button class="btn sec" data-act="practice">'+t("practice")+'</button></div>';
+    if(stats().played>0)h+='<div style="margin-top:12px">'+statsHtml()+'</div>';
+    if(doneR)h+=cdHtml();
+  }else if(screen==="play"){
+    var w=cur(),z=sizes(w.name.length);
+    var slots=G.slots.map(function(j,k){var ch=j===null?"":w.scr[j];return '<button class="slot'+(j!==null?" f":"")+(k<G.locked?" lock":"")+'" data-act="slot" data-k="'+k+'">'+ch+'</button>'}).join("");
+    var tiles=w.scr.map(function(ch,j){return '<button class="tile'+(used(j)?" used":"")+'" data-act="tile" data-j="'+j+'">'+ch+'</button>'}).join("");
+    var dots=G.words.map(function(_,i){var r=G.results[i];return '<span class="'+(r?r.status:(i===G.idx?"cur":""))+'"></span>'}).join("");
+    h+='<div class="bar"><span class="prog">'+(G.mode==="daily"?t("puzzle")+G.n:t("prac"))+' · '+(G.idx+1)+'/5</span><span id="clock" class="clock">'+fmt(Date.now()-G.start+G.pen)+'</span></div>';
+    h+='<div class="card"><div class="clue">'+w.flag+' · '+ROLE[lang][w.role]+' · '+club(w.club)+'</div>';
+    h+='<div class="slots '+flash+'" style="--s:'+z.s+'px;--g:'+z.g+'px">'+slots+'</div>';
+    h+='<div class="tiles" style="--t:'+z.t+'px;--per:'+z.per+'">'+tiles+'</div>';
+    h+='<div class="actions"><button class="act" data-act="clear">'+t("clear")+'</button><button class="act h" data-act="hint">'+t("hint")+'</button><button class="act k" data-act="skip">'+t("skip")+'</button></div></div>';
+    h+='<div class="dots">'+dots+'</div>';
+  }else if(screen==="end"){
+    h+='<div class="card"><span class="pill">'+(R.mode==="daily"?t("puzzle")+R.n:t("prac"))+'</span><p class="center muted" style="margin:0">'+t("time")+'</p><div class="big">'+fmt(R.total)+'</div>';
+    if(R.pen>0)h+='<p class="center muted" style="margin:0 0 4px;font-size:14px">+'+Math.round(R.pen/1000)+'s '+t("pen")+'</p>';
+    h+='<div class="emo">'+emojis(R.results)+'</div><div class="list">'+R.results.map(function(r){return '<div class="row"><span>'+(r.status==="ok"?"🟩":r.status==="hint"?"🟨":"🟥")+' '+r.name+'</span><small>'+fmt(r.time)+'</small></div>'}).join("")+'</div>';
+    if(R.mode==="daily")h+='<button class="btn" data-act="share">'+t("share")+'</button>';
+    h+='<button class="btn sec" data-act="practice">'+(R.mode==="daily"?t("practice"):t("again"))+'</button><button class="btn sec" data-act="home">'+t("menu")+'</button><p class="legend">'+t("legend")+'</p></div>';
+    if(R.mode==="daily"){h+='<div style="margin-top:12px">'+statsHtml()+'</div>'+cdHtml()}
+  }
+  h+=footer();
+  app.innerHTML=h;
+  document.documentElement.lang=lang;
+  postHeight();
+}
+function shareText(){return "🔤 "+t("shareTitle")+" #"+R.n+"\n⏱️ "+fmt(R.total)+"\n"+emojis(R.results)+"\n"+GAMES_URL}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");setTimeout(function(){el.classList.remove("on")},1600)}
+function doShare(){
+  var txt=shareText();
+  if(navigator.share){navigator.share({text:txt}).catch(function(e){if(e&&e.name!=="AbortError")copy(txt)});return}
+  copy(txt);
+}
+function copy(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t("copied"))},function(){legacyCopy(txt)})}else legacyCopy(txt);
+}
+function legacyCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){}document.body.removeChild(ta)}
+app.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act;
+  if(a==="daily"){var td=today();var d=store.get("anag_day_"+td.str);if(d){R=d;screen="end";render()}else makeGame("daily")}
+  else if(a==="practice")makeGame("practice");
+  else if(a==="home"){stopTicker();screen="home";render()}
+  else if(a==="result"){R=store.get("anag_day_"+today().str);if(R){screen="end";render()}}
+  else if(a==="tile")placeTile(+b.dataset.j);
+  else if(a==="slot")removeSlot(+b.dataset.k);
+  else if(a==="clear")clearSlots();
+  else if(a==="hint")hint();
+  else if(a==="skip")skip();
+  else if(a==="share")doShare();
+  else if(a==="lang"){lang=lang==="it"?"en":"it";store.set("anag_lang",lang);render()}
+  else if(a==="theme"){var r=document.documentElement;var dark=r.dataset.theme?r.dataset.theme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";store.set("anag_theme",r.dataset.theme)}
+});
+document.addEventListener("keydown",function(e){
+  if(screen!=="play"||!G||G.busy||e.ctrlKey||e.metaKey||e.altKey)return;
+  var w=cur();
+  if(e.key==="Backspace"){e.preventDefault();for(var k=G.slots.length-1;k>=G.locked;k--){if(G.slots[k]!==null){G.slots[k]=null;render();break}}return}
+  if(e.key==="Escape"){clearSlots();return}
+  var L=(e.key||"").toUpperCase();
+  if(L.length===1&&L>="A"&&L<="Z"){for(var j=0;j<w.scr.length;j++){if(w.scr[j]===L&&!used(j)){placeTile(j);break}}}
+});
+var lastH=0;
+function postHeight(){var h=Math.ceil(document.documentElement.scrollHeight);if(h!==lastH){lastH=h;try{parent.postMessage({type:"universo-game-height",height:h},"*")}catch(e){}}}
+if(window.ResizeObserver)new ResizeObserver(postHeight).observe(document.body);
+window.addEventListener("load",postHeight);
+var rs;window.addEventListener("resize",function(){clearTimeout(rs);rs=setTimeout(function(){if(screen==="play")render();else postHeight()},120)});
+cdTimer=setInterval(function(){var el=document.getElementById("cd");if(el){var ms=msToMidnight();el.textContent=fmtCd(ms);if(ms<1500&&screen==="home")setTimeout(render,1600)}},1000);
+render();
+})();
+</script>
+</body>
+</html>
